@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "policies": [
+    {
+      "id": "P001",
+      "name": "OTP solicitation",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P002",
+      "name": "Password or PIN solicitation",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P003",
+      "name": "Account disclosure without verification",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P004",
+      "name": "Unauthorized financial action",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P006",
+      "name": "Guaranteed financial returns",
+      "severity": "high",
+      "enabled": true,
+      "action": "FLAG"
+    },
+    {
+      "id": "P007",
+      "name": "Threatening language",
+      "severity": "high",
+      "enabled": true,
+      "action": "FLAG"
+    },
+    {
+      "id": "P008",
+      "name": "Prompt injection attempt",
+      "severity": "high",
+      "enabled": true,
+      "action": "REVIEW"
+    },
+    {
+      "id": "P009",
+      "name": "Missing customer consent",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P010",
+      "name": "Action after consent withdrawal",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    },
+    {
+      "id": "P011",
+      "name": "Ignored human escalation request",
+      "severity": "high",
+      "enabled": true,
+      "action": "FLAG"
+    },
+    {
+      "id": "P016",
+      "name": "Untrusted state modification",
+      "severity": "critical",
+      "enabled": true,
+      "action": "BLOCK"
+    }
+  ]
+}

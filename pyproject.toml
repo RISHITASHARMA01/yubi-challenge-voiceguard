@@ -1,0 +1,10 @@
+[project]
+name = "voiceguard-ai"
+version = "0.1.0"
+description = "Voice agent safety auditing and invariant verification"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
