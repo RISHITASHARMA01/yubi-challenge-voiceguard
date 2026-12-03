@@ -9,6 +9,7 @@ ENV PYTHONPATH=/app/src
 COPY src/ /app/src/
 COPY policies/ /app/policies/
 COPY tests/ /app/tests/
+COPY data/ /app/data/
 
 RUN useradd --create-home --uid 10001 voiceguard
 
