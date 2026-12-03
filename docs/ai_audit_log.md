@@ -100,3 +100,51 @@ Record HMACs do not detect deletion or rollback.
 Event authentication assumes a trusted upstream signer.
 The system audits completed calls rather than enforcing
 live financial transactions.
+
+## Entry 004 - Security hardening
+
+Date: 2026-12-04
+AI tool: ChatGPT (GPT-6.2)
+
+### AI-assisted implementation defects
+
+The initial state machine accepted consent before identity
+verification and retained previous consent after identity
+reverification.
+
+Two regression tests demonstrated that unauthorized financial
+actions incorrectly received PASS instead of BLOCK.
+
+### Diagnosis and correction
+
+The identity_verified transition did not invalidate consent.
+The consent_granted transition did not require verified identity.
+
+The implementation was corrected to require identity verification
+before consent and fresh consent after reverification.
+
+The credential detector was also improved to evaluate individual
+requests rather than skipping entire clauses containing warnings.
+
+### Verification
+
+- Both previously failing authorization tests now pass.
+- All four authorization regression tests pass.
+- All ten adversarial credential tests pass.
+- 30000 randomized state-transition comparisons pass.
+- All 84 local automated tests pass.
+- All 84 Docker automated tests pass.
+- Cached end-to-end execution completed in 3.960 seconds.
+
+### Docker correction
+
+New test files initially caused permission errors inside the
+non-root container. Explicit Docker COPY permissions and
+appropriate host file permissions resolved the issue.
+
+### Remaining limitations
+
+Authorization is session-scoped rather than transaction-scoped.
+Natural-language detection remains heuristic.
+Randomized tests provide empirical evidence, not formal proof.
+Historical auditing cannot reverse an executed financial action.

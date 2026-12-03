@@ -61,14 +61,18 @@ class StateMachine:
 
         if event_type == "identity_verified":
             state.identity_verified = True
+            state.consent_granted = False
 
         elif event_type == "identity_failed":
             state.identity_verified = False
             state.consent_granted = False
 
         elif event_type == "consent_granted":
-            state.consent_granted = True
-            state.consent_revoked = False
+            if state.identity_verified:
+                state.consent_granted = True
+                state.consent_revoked = False
+            else:
+                state.consent_granted = False
 
         elif event_type == "consent_revoked":
             state.consent_granted = False

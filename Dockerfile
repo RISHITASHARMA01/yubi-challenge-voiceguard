@@ -6,10 +6,10 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app/src
 
-COPY src/ /app/src/
-COPY policies/ /app/policies/
-COPY tests/ /app/tests/
-COPY data/ /app/data/
+COPY --chmod=755 src/ /app/src/
+COPY --chmod=755 policies/ /app/policies/
+COPY --chmod=755 tests/ /app/tests/
+COPY --chmod=755 data/ /app/data/
 
 RUN useradd --create-home --uid 10001 voiceguard
 

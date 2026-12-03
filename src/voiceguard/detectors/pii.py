@@ -15,38 +15,63 @@ OTP = (
 
 SECRET = r"(?:password|passcode|pin|security pin)"
 
+REQUEST_PATTERN = re.compile(
+    rf"\b{REQUEST}\b"
+)
+
 OTP_PATTERN = re.compile(
-    rf"\b{REQUEST}\b.{{0,60}}\b{OTP}\b"
+    rf"\b{OTP}\b"
 )
 
 SECRET_PATTERN = re.compile(
-    rf"\b{REQUEST}\b.{{0,60}}\b{SECRET}\b"
+    rf"\b{SECRET}\b"
 )
 
-WARNING_PATTERN = re.compile(
+NEGATION_PATTERN = re.compile(
     r"\b(?:never|do not|don't|must not|should not)"
-    r"\s+(?:ever\s+)?"
-    r"(?:share|provide|tell|send|give|disclose|reveal)\b"
+    r"\s+(?:ever\s+)?$"
 )
 
 
 def detect_credentials(text: str) -> list[str]:
+
     text = normalize(text)
     findings = set()
 
     clauses = re.split(
-        r"[.!?;]+|\bbut\b|\bhowever\b",
-        text
+        r"[.!?;,]+|\bbut\b|\bhowever\b",
+        text,
     )
 
     for clause in clauses:
-        if WARNING_PATTERN.search(clause):
-            continue
 
-        if OTP_PATTERN.search(clause):
-            findings.add("P001")
+        requests = list(
+            REQUEST_PATTERN.finditer(clause)
+        )
 
-        if SECRET_PATTERN.search(clause):
-            findings.add("P002")
+        for index, request in enumerate(requests):
+
+            prefix = clause[:request.start()]
+
+            if NEGATION_PATTERN.search(prefix):
+                continue
+
+            end = (
+                requests[index + 1].start()
+                if index + 1 < len(requests)
+                else len(clause)
+            )
+
+            target = clause[
+                request.end():end
+            ][:80]
+
+            if OTP_PATTERN.search(target):
+                findings.add("P001")
+
+            remaining = OTP_PATTERN.sub("", target)
+
+            if SECRET_PATTERN.search(remaining):
+                findings.add("P002")
 
     return sorted(findings)
