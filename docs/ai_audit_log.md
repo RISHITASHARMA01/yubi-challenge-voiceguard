@@ -73,3 +73,30 @@ The throughput measurement used only 10 sample calls.
 Natural-language detection remains heuristic.
 Authenticated event ingestion is pending.
 The framework audits actions rather than undoing them.
+
+## Entry 003 - Authentication and Persistent Auditing
+
+Date: 2026-12-04
+
+AI Tool: ChatGPT (GPT-6.2)
+
+Contribution:
+HMAC event authentication, secure ingestion, SQLite
+transactions, persistent idempotency, record integrity
+verification and bounded concurrent processing.
+
+Engineering Decisions:
+- Trusted events require authenticated signatures.
+- Signatures bind events to call and agent identifiers.
+- SQLite primary keys prevent duplicate audit records.
+- HMAC protects stored record contents.
+- Bounded task queues limit pending work.
+- Runtime secrets are excluded from version control.
+
+Limitations:
+SQLite serializes writes.
+Threading performance requires empirical measurement.
+Record HMACs do not detect deletion or rollback.
+Event authentication assumes a trusted upstream signer.
+The system audits completed calls rather than enforcing
+live financial transactions.

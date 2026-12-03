@@ -1,0 +1,24 @@
+name: VoiceGuard Security Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  security-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and test Docker image
+        run: make docker-test
+
+      - name: Run end-to-end sample audit
+        run: make run
