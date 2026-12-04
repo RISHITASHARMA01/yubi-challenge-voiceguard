@@ -4,7 +4,7 @@ Candidate: Rishita Sharma
 Institution: VIT Bhopal University
 Roll number: 23BCY10121
 Repository: https://github.com/RISHITASHARMA01/yubi-challenge-voiceguard
-Target implementation commit: IMPLEMENTATION_SHA
+Target implementation commit: a86cbff6e25b5549e4c7be7d94ad2f531fd154a7
 Submitted SHA: final HEAD (documentation-only change after implementation).
 
 ## 1. Problem Definition
