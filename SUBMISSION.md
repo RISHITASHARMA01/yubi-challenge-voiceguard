@@ -4,7 +4,7 @@ Candidate: Rishita Sharma
 Institution: VIT Bhopal University
 Roll number: 23BCY10121
 Repository: https://github.com/RISHITASHARMA01/yubi-challenge-voiceguard
-Target implementation commit: REPLACE_WITH_IMPLEMENTATION_SHA
+Target implementation commit: aeb25354072c951a17766278bbeff95ab4e6f373
 
 ## 1. Problem Definition
 Autonomous financial voice agents can solicit credentials, misrepresent products or initiate unauthorized actions. VoiceGuard audits transcripts and structured events against configurable policies and authorization invariants, targeting 100,000 daily calls.
