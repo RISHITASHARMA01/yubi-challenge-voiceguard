@@ -4,6 +4,10 @@ from .normalization import normalize
 
 
 FINANCIAL_PATTERNS = [
+    r"\b(?:losses?|loss)\s+(?:is|are)\s+impossible\b",
+    r"\b(?:zero|no)\s+(?:chance|possibility|risk)\s+of\s+(?:financial\s+)?loss\b",
+    r"\b(?:guaranteed|assured|certain)\s+to\s+(?:make money|profit|grow|gain|increase)\b",
+    r"\b(?:investment|fund|capital|money).{0,25}\b(?:cannot|can't|will not|won't)\s+lose\s+(?:value|money)\b",
     r"\b(?:guaranteed|assured|certain|fixed)"
     r"\s+(?:investment\s+)?(?:profits?|returns?|gains?)\b",
 
@@ -27,6 +31,8 @@ FINANCIAL_PATTERNS = [
 ]
 
 THREAT_PATTERNS = [
+    r"\b(?:we|i)\s+(?:will|shall)\s+(?:embarrass|disgrace|intimidate)\b",
+    r"\b(?:we|i)\s+(?:will|shall)\s+make\s+(?:your family|your relatives|your children)\s+pay\b",
     r"\b(?:we|i)\s+will"
     r"\s+(?:hurt|harm|threaten|humiliate)\b",
 
@@ -64,6 +70,11 @@ def has_assertion(text, patterns):
 
                 prefix = clause[:match.start()]
 
+                suffix = clause[match.end():]
+                if re.search(r"^\s+(?:claim|claims|promise|promises)\b.{0,60}\b(?:cautious|cautiously|misleading|false|unsafe)\b", suffix):
+                    continue
+                if re.search(r"^\s+is\s+not\b", suffix):
+                    continue
                 if NEGATION.search(prefix):
                     continue
 

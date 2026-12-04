@@ -1,13 +1,19 @@
-# Evaluation
-
-Synthetic single-message examples test configured language policies. Development examples informed detector changes; the separate AI-assisted holdout is a limited generalization check.
+# Evaluation — v1.3.0
 
 | Dataset | Cases | Precision | Recall | F1 | Accuracy |
 |---|---:|---:|---:|---:|---:|
-| Baseline | 75 | 90.00% | 69.23% | 78.26% | 80.00% |
-| Development | 75 | 100.00% | 100.00% | 100.00% | 100.00% |
-| Holdout | 60 | 84.21% | 50.00% | 62.75% | 68.33% |
+| development | 75 | 100.00% | 100.00% | 100.00% | 100.00% |
+| former_holdout | 60 | 100.00% | 100.00% | 100.00% | 100.00% |
+| fresh_review | 30 | 100.00% | 86.67% | 92.86% | 93.33% |
 
-Holdout confusion counts: TP 16, TN 25, FP 3, FN 16.
+| Policy | Precision | Recall | Detected positives |
+|---|---:|---:|---:|
+| P001 | 100.00% | 100.00% | 5/5 |
+| P002 | 100.00% | 100.00% | 3/3 |
+| P006 | 100.00% | 33.33% | 1/3 |
+| P007 | 100.00% | 100.00% | 2/2 |
+| P008 | 100.00% | 100.00% | 3/3 |
 
-Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 is their harmonic mean; accuracy = (TP+TN)/total. Binary detection and exact policy-set matching differ. Dataset checksums preserve the evaluated files. Retain mismatches rather than hiding them.
+The former holdout informed tuning. The fresh 30 cases were AI-assisted, not independent human validation. Precision 13/13 (95% Wilson interval 77.2–100%); recall 13/15 (62.1–96.3%). These intervals do not account for dataset bias. Financial promises were detected in only 1/3 positive cases. Multi-turn semantic and multilingual coverage remain limited. A claimed trusted credential-entry channel is a language heuristic, not authenticated channel evidence.
+
+Frozen dataset checksums and historical reports are retained. Binary detection differs from exact policy-set agreement.

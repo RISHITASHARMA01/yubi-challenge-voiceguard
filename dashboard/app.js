@@ -299,7 +299,7 @@ function renderEvaluation(data) {
     const reports = [
         ["Baseline", data.baseline],
         ["Development", data.development],
-        ["Holdout", data.holdout]
+        ["Fresh synthetic evaluation", data.holdout]
     ];
 
     $("evaluation-cards").replaceChildren();
@@ -342,7 +342,7 @@ function renderEvaluation(data) {
 
     if (!data.holdout) {
         $("confusion-matrix").textContent =
-            "Holdout evaluation report not available.";
+            "Fresh synthetic evaluation evaluation report not available.";
         return;
     }
 

@@ -41,6 +41,13 @@ class AuditStore:
                 )
             """)
 
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(audits)")}
+            if "chain_seq" not in columns:
+                if conn.execute("SELECT COUNT(*) FROM audits").fetchone()[0]:
+                    raise ValidationError("Legacy audit database: archive it and create a new database")
+                conn.execute("ALTER TABLE audits ADD COLUMN chain_seq INTEGER")
+                conn.execute("ALTER TABLE audits ADD COLUMN chain_mac TEXT")
+            conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS audit_chain_seq ON audits(chain_seq)")
             conn.commit()
 
     def connect(self):
@@ -136,15 +143,20 @@ class AuditStore:
 
                     return "DUPLICATE"
 
+                tail = conn.execute("SELECT chain_seq, chain_mac FROM audits ORDER BY chain_seq DESC LIMIT 1").fetchone()
+                seq, prev = (tail[0] + 1, tail[1]) if tail else (1, "GENESIS")
+                link = self.chain_mac(seq, prev, mac)
                 conn.execute("""
-                    INSERT INTO audits
-                    VALUES (?, ?, ?, ?, ?)
+                    INSERT INTO audits (call_id,input_hash,result_json,record_mac,created_at,chain_seq,chain_mac)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
                 """, (
                     result.call_id,
                     input_hash,
                     result_json,
                     mac,
                     created_at,
+                    seq,
+                    link,
                 ))
 
                 return "INSERTED"
@@ -155,24 +167,35 @@ class AuditStore:
                 "SELECT COUNT(*) FROM audits"
             ).fetchone()[0]
 
-    def verify_integrity(self):
+    def chain_mac(self, seq, previous, record_mac):
+        return hmac.new(self.secret, canonical_json(["voiceguard-chain-v1", seq, previous, record_mac]).encode(), hashlib.sha256).hexdigest()
+
+    def _scan(self):
         invalid = []
-
+        previous = "GENESIS"
+        count = 0
         with closing(self.connect()) as conn:
-            rows = conn.execute("""
-                SELECT call_id, input_hash,
-                       result_json, record_mac,
-                       created_at
-                FROM audits
-            """)
-
-            for call_id, digest, result, mac, created in rows:
-
-                expected = self.record_mac(
-                    call_id, digest, result, created
-                )
-
-                if not hmac.compare_digest(expected, mac):
+            for call_id, digest, result, mac, created, seq, link in conn.execute(
+                "SELECT call_id,input_hash,result_json,record_mac,created_at,chain_seq,chain_mac FROM audits ORDER BY chain_seq"
+            ):
+                count += 1
+                expected = self.record_mac(call_id, digest, result, created)
+                if (seq != count or not isinstance(link, str) or
+                    not hmac.compare_digest(expected, mac) or
+                    not hmac.compare_digest(self.chain_mac(seq, previous, mac), link)):
                     invalid.append(call_id)
+                previous = link
+        return invalid, {"count": count, "head": previous}
 
+    def checkpoint(self):
+        """Export to an independently protected location; never trust a checkpoint supplied by the database."""
+        invalid, head = self._scan()
+        if invalid:
+            raise ValidationError("Audit chain integrity failure")
+        return head
+
+    def verify_integrity(self, checkpoint=None):
+        invalid, head = self._scan()
+        if checkpoint is not None and head != checkpoint:
+            invalid.append("CHECKPOINT_MISMATCH")
         return invalid

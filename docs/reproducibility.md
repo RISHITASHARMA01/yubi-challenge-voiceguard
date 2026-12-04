@@ -60,3 +60,8 @@ modules and does not require external Python packages.
 - Duplicate calls: 0
 - Development dataset checksum: PASS
 - Holdout dataset checksum: PASS
+
+
+## v1.3.0 update
+
+Intel Core i7-1360P, 12 physical cores, 16 logical CPUs, 14 GiB RAM, Ubuntu 26.04.1 LTS, Python 3.14.4, Docker 29.1.3. Uncached build with available pinned base image: 12.67s; subsequent make run: 3.06s. Registry downloads can exceed the three-minute target.

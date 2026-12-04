@@ -171,12 +171,14 @@ def benchmark(count, workers, mode, seed):
 
         stored = store.count() if store else None
 
+        checkpoint = store.checkpoint() if store else None
         tampered = (
-            len(store.verify_integrity())
+            len(store.verify_integrity(checkpoint))
             if store else None
         )
 
         report = {
+            "policy_version": config.version,
             "mode": mode,
             "requested_calls": count,
             "processed_calls": processed,

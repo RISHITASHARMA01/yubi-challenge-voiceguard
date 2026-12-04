@@ -11,7 +11,7 @@ COPY --chmod=755 policies/ /app/policies/
 COPY --chmod=755 tests/ /app/tests/
 COPY --chmod=755 data/ /app/data/
 
-RUN useradd --create-home --uid 10001 voiceguard
+RUN useradd --no-create-home --uid 10001 voiceguard
 
 COPY --chmod=755 evaluation/dataset.jsonl /app/evaluation/dataset.jsonl
 

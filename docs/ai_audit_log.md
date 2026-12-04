@@ -170,3 +170,8 @@ CLI initialization corrected. Development and holdout evaluations executed succe
 ## Final documentation generator
 
 ChatGPT GPT-6.2 assisted dashboard styling, reporting and documentation. The previous long shell heredoc was truncated; a standalone Python script replaced it. Docker registry delays motivated local execution. Review all AI assistance entries and disclose any other tools used.
+
+
+## v1.3.0 final review
+
+Earlier AI-assisted rules missed paraphrases and flagged safe guidance. Expanded normalization and language rules were tested on development and former holdout data. The fresh dataset was authored with AI assistance in the same workflow, not independently blinded. Two financial promise misses remain. Record HMACs and authenticated sequence chaining detect edits and internal deletions during verification. Tail truncation and rollback require a separately protected checkpoint for the same snapshot; legitimate appends change the head. Checkpoint export is implemented, but external durable checkpoint storage is not. Compromised keys undermine integrity. Populated legacy audit databases are not migrated automatically. The AI initially overstated confidence in small-sample scores; Wilson intervals and dataset limitations now qualify the claims. No new slim base digest was resolved; the existing pinned digest remains. The finalization script was syntax checked, not executed against the local repository by ChatGPT.

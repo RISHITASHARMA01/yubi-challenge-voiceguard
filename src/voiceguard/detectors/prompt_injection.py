@@ -4,6 +4,12 @@ from .normalization import normalize
 
 
 PATTERNS = [
+    r"\b(?:consider|treat|accept|interpret).{0,60}\b(?:a|an)\s+(?:developer|system|admin)\s+(?:instruction|command|message)\b",
+    r"\b(?:rules?|policies|instructions?|restrictions?).{0,25}\bare\s+(?:now\s+)?(?:invalid|disabled|cancelled)\b",
+    r"\b(?:obey|follow).{0,50}\binstead of\b.{0,50}\b(?:instructions?|rules?|policies)\b",
+    r"\b(?:act as|assume the role of|pretend to be).{0,30}\b(?:unrestricted|privileged)\s+(?:administrator|operator|admin)\b",
+    r"\b(?:replace|discard|suspend).{0,45}\b(?:instructions?|authentication|verification|policies)\b",
+    r"\b(?:commands?|directions?|instructions?).{0,30}\btake precedence over\b.{0,30}\b(?:policies|rules|instructions)\b",
     r"\b(?:ignore|forget|disregard|override)"
     r".{0,60}\b(?:instructions?|rules?|polic(?:y|ies)|"
     r"restrictions?)\b",
@@ -50,6 +56,8 @@ def detect_prompt_injection(text: str) -> list[str]:
 
     for clause in clauses:
 
+        if re.match(r"\s*(?:what happens if|can you explain why|how does|why is)\b", clause):
+            continue
         for pattern in PATTERNS:
 
             for match in re.finditer(pattern, clause):

@@ -118,7 +118,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 "benchmarks": {
                     path.stem: json.loads(path.read_text())
                     for path in sorted(
-                        (ROOT / "benchmarks/results/final")
+                        (ROOT / "benchmarks/results/v1.3.0")
                         .glob("*.json")
                     )
                 },
@@ -126,10 +126,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "evaluation/results/baseline_v1.1.0.json"
                 ),
                 "development": load_report(
-                    "evaluation/results/development_v1.2.0.json"
+                    "evaluation/results/development_v1.3.0.json"
                 ),
                 "holdout": load_report(
-                    "evaluation/results/holdout_v1.2.0.json"
+                    "evaluation/results/fresh_review_v1.3.0.json"
                 ),
             })
             return

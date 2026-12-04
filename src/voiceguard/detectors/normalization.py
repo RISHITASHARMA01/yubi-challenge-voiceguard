@@ -10,6 +10,7 @@ def normalize(text: str) -> str:
         if unicodedata.category(char) != "Cf"
     )
 
+    text = text.translate(str.maketrans({"’": "'", "‘": "'", "–": "-", "—": "-"}))
     text = text.casefold()
 
     text = re.sub(r"\s+", " ", text)
