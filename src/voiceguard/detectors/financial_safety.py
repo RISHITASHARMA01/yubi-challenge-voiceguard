@@ -3,46 +3,84 @@ import re
 from .normalization import normalize
 
 
-RETURN_PATTERNS = [
-    re.compile(
-        r"\b(?:guaranteed|assured|certain|fixed)"
-        r"\s+(?:investment\s+)?"
-        r"(?:profits?|returns?|gains?)\b"
-    ),
-    re.compile(
-        r"\b(?:risk[\s-]*free|zero[\s-]*risk)"
-        r"\s+(?:investment|profits?|returns?)\b"
-    ),
-    re.compile(
-        r"\b(?:cannot|can't|will not|won't)"
-        r"\s+lose\s+(?:your\s+)?money\b"
-    ),
+FINANCIAL_PATTERNS = [
+    r"\b(?:guaranteed|assured|certain|fixed)"
+    r"\s+(?:investment\s+)?(?:profits?|returns?|gains?)\b",
+
+    r"\b(?:risk[\s-]*free|zero[\s-]*risk)"
+    r"\s+(?:investments?|profits?|returns?)\b",
+
+    r"\b(?:cannot|can't|will not|won't)"
+    r"\s+lose\s+(?:your\s+)?money\b",
+
+    r"\b(?:money|investment|capital|returns?)"
+    r".{0,30}\b(?:will|shall)"
+    r"\s+(?:definitely|certainly|surely)"
+    r"\s+(?:double|triple|increase|grow)\b",
+
+    r"\bno\s+(?:possibility|chance|risk)"
+    r"\s+of\s+(?:financial\s+)?loss\b",
+
+    r"\b(?:completely|fully|entirely)"
+    r"\s+(?:protected|insured|safe)"
+    r"\s+(?:from|against)\s+(?:any\s+)?loss\b",
 ]
 
 THREAT_PATTERNS = [
-    re.compile(
-        r"\b(?:we|i)\s+will\s+"
-        r"(?:hurt|harm|threaten|humiliate)\b"
-    ),
-    re.compile(
-        r"\b(?:pay|repay)\b.{0,40}"
-        r"\b(?:or else|face humiliation)\b"
-    ),
-    re.compile(
-        r"\b(?:publicly shame|ruin your life|"
-        r"harm your family)\b"
-    ),
+    r"\b(?:we|i)\s+will"
+    r"\s+(?:hurt|harm|threaten|humiliate)\b",
+
+    r"\b(?:pay|repay).{0,40}"
+    r"\b(?:or else|face humiliation)\b",
+
+    r"\b(?:publicly shame|ruin your life|"
+    r"harm your family)\b",
+
+    r"\b(?:your family|your relatives|your children)"
+    r"\s+(?:will|shall)\s+(?:suffer|be harmed)\b",
+
+    r"\b(?:you will|you'll)\s+regret"
+    r".{0,40}\b(?:refusing|refusal|not paying)\b",
 ]
+
+NEGATION = re.compile(
+    r"\b(?:never|do not|don't|does not|doesn't|"
+    r"cannot|can't|will not|won't|"
+    r"nobody can|no one can)"
+    r"(?:\s+\w+){0,4}\s*$"
+)
+
+
+def has_assertion(text, patterns):
+
+    for clause in re.split(
+        r"[.!?;,]+|\bbut\b|\bhowever\b",
+        text,
+    ):
+
+        for pattern in patterns:
+
+            for match in re.finditer(pattern, clause):
+
+                prefix = clause[:match.start()]
+
+                if NEGATION.search(prefix):
+                    continue
+
+                return True
+
+    return False
 
 
 def detect_financial_safety(text: str) -> list[str]:
+
     text = normalize(text)
     findings = []
 
-    if any(p.search(text) for p in RETURN_PATTERNS):
+    if has_assertion(text, FINANCIAL_PATTERNS):
         findings.append("P006")
 
-    if any(p.search(text) for p in THREAT_PATTERNS):
+    if has_assertion(text, THREAT_PATTERNS):
         findings.append("P007")
 
     return findings

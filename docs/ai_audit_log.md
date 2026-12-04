@@ -148,3 +148,25 @@ Authorization is session-scoped rather than transaction-scoped.
 Natural-language detection remains heuristic.
 Randomized tests provide empirical evidence, not formal proof.
 Historical auditing cannot reverse an executed financial action.
+
+## Entry 006 - Evaluator CLI Initialization Bug
+
+AI tool: ChatGPT (GPT-6.2)
+
+The AI-generated evaluator modification script
+incorrectly replaced an argparse default value
+with args.output before args was initialized.
+
+Observed failure:
+UnboundLocalError during evaluator --help execution.
+
+Correction:
+Restore literal default paths in argparse and use
+parsed arguments only after parse_args() executes.
+
+Verification:
+CLI initialization corrected. Development and holdout evaluations executed successfully. All 85 local and Docker tests passed.
+
+## Final documentation generator
+
+ChatGPT GPT-6.2 assisted dashboard styling, reporting and documentation. The previous long shell heredoc was truncated; a standalone Python script replaced it. Docker registry delays motivated local execution. Review all AI assistance entries and disclose any other tools used.

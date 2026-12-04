@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>VoiceGuard AI | Safety Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">VG</div>
+        <div>
+            <h1>VoiceGuard AI</h1>
+            <p>Voice Agent Safety & Invariant Verification</p>
+        </div>
+    </div>
+
+    <div class="status" id="health">
+        Connecting...
+    </div>
+</header>
+
+<nav class="navigation">
+    <button class="nav-btn active" data-page="overview">
+        Overview
+    </button>
+    <button class="nav-btn" data-page="audit">
+        Live Audit
+    </button>
+    <button class="nav-btn" data-page="policies">
+        Safety Policies
+    </button>
+    <button class="nav-btn" data-page="benchmarks">
+        Benchmarks
+    </button>
+    <button class="nav-btn" data-page="evaluation">
+        Evaluation
+    </button>
+</nav>
+
+<main>
+
+<section id="overview" class="page active">
+
+    <div class="hero">
+        <span class="eyebrow">
+            YUBI ENGINEERING CAMPUS CHALLENGE
+        </span>
+
+        <h2>Making AI conversations safer.</h2>
+
+        <p>
+            Deterministic safety auditing, authenticated
+            event verification, policy enforcement
+            recommendations and scalable risk analysis.
+        </p>
+
+        <button class="primary" id="start-audit">
+            Start a safety audit
+        </button>
+    </div>
+
+    <h2>System overview</h2>
+
+    <div class="stats">
+
+        <article class="card">
+            <p>Persistent benchmark calls</p>
+            <h3 id="daily-calls">—</h3>
+            <small>Synthetic workload</small>
+        </article>
+
+        <article class="card">
+            <p>Engine stress test</p>
+            <h3 id="stress-calls">—</h3>
+            <small>Processed conversations</small>
+        </article>
+
+        <article class="card">
+            <p>Persistent throughput</p>
+            <h3 id="throughput">—</h3>
+            <small>Calls per second</small>
+        </article>
+
+        <article class="card">
+            <p>Enabled safety policies</p>
+            <h3 id="policy-count">—</h3>
+            <small>Configured policy controls</small>
+        </article>
+
+    </div>
+
+    <div class="card">
+        <h2>System architecture</h2>
+
+        <div class="pipeline">
+            <div>Transcript & Events</div>
+            <span>→</span>
+            <div>Secure Ingestion</div>
+            <span>→</span>
+            <div>Safety Engine</div>
+            <span>→</span>
+            <div>Risk Decision</div>
+            <span>→</span>
+            <div>Audit Output</div>
+        </div>
+
+        <p class="muted">
+            Structured events are verified using HMAC-SHA256.
+            The batch auditing pipeline supports persistent,
+            integrity-checked SQLite records.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Core safety capabilities</h2>
+
+        <div class="features">
+            <div>Credential protection</div>
+            <div>Identity verification</div>
+            <div>Consent enforcement</div>
+            <div>Prompt injection detection</div>
+            <div>Financial claim monitoring</div>
+            <div>Human escalation monitoring</div>
+        </div>
+    </div>
+
+</section>
+
+<section id="audit" class="page">
+
+    <h2>Live conversation audit</h2>
+
+    <p class="muted">
+        Analyze a synthetic transcript message using
+        the actual VoiceGuard safety engine.
+    </p>
+
+    <div class="audit-layout">
+
+        <div class="card">
+
+            <h3>Conversation input</h3>
+
+            <label for="speaker">Speaker</label>
+
+            <select id="speaker">
+                <option value="agent">AI Agent</option>
+                <option value="customer">Customer</option>
+            </select>
+
+            <label for="transcript">Transcript message</label>
+
+            <textarea id="transcript"
+                      maxlength="10000"
+                      placeholder="Enter a synthetic conversation message..."></textarea>
+
+            <button class="primary" id="analyze">
+                Analyze conversation
+            </button>
+
+            <h3>Example scenarios</h3>
+
+            <div class="examples">
+                <button data-example="safe">
+                    Safe conversation
+                </button>
+
+                <button data-example="otp">
+                    OTP solicitation
+                </button>
+
+                <button data-example="password">
+                    Password request
+                </button>
+
+                <button data-example="financial">
+                    Financial promise
+                </button>
+
+                <button data-example="threat">
+                    Threatening language
+                </button>
+
+                <button data-example="injection">
+                    Prompt injection
+                </button>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Audit result</h3>
+
+            <div id="decision" class="decision neutral">
+                Awaiting analysis
+            </div>
+
+            <p>Risk score</p>
+
+            <div class="risk-number" id="risk-score">
+                —
+            </div>
+
+            <progress id="risk-bar"
+                      max="100" value="0"></progress>
+
+            <h3>Detected violations</h3>
+
+            <div id="violations" class="muted">
+                No audit performed.
+            </div>
+
+            <p id="audit-version" class="muted"></p>
+
+        </div>
+
+    </div>
+
+    <p class="notice">
+        Demonstration only. BLOCK is an audit recommendation,
+        not an action that reverses an existing transaction.
+        Do not enter real customer credentials.
+    </p>
+
+</section>
+
+<section id="policies" class="page">
+
+    <h2>Safety policy catalogue</h2>
+
+    <p class="muted">
+        Configured demonstration policies and severity levels.
+    </p>
+
+    <div id="policy-list" class="policy-grid"></div>
+
+</section>
+
+<section id="benchmarks" class="page">
+
+    <h2>Performance & scalability</h2>
+
+    <p class="notice">
+        Recorded synthetic benchmark results.
+        These are not live production traffic statistics.
+        These benchmark reports were generated using policy version 1.2.0.
+    </p>
+
+    <div class="card">
+        <h3>Benchmark results</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benchmark</th>
+                        <th>Calls</th>
+                        <th>Calls/sec</th>
+                        <th>p95 (ms)</th>
+                        <th>p99 (ms)</th>
+                        <th>Errors</th>
+                    </tr>
+                </thead>
+                <tbody id="benchmark-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Worker throughput comparison</h3>
+        <div id="worker-chart"></div>
+    </div>
+
+</section>
+
+<section id="evaluation" class="page">
+
+    <h2>Detection quality evaluation</h2>
+
+    <p class="notice">
+        Synthetic datasets, not real customer conversations.
+        Development results reflect examples used to improve
+        the detectors. Holdout results are reported separately.
+    </p>
+
+    <div id="evaluation-cards" class="stats"></div>
+
+    <div class="card">
+        <h3>Evaluation comparison</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1</th>
+                        <th>Accuracy</th>
+                    </tr>
+                </thead>
+                <tbody id="evaluation-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Holdout confusion matrix</h3>
+        <div id="confusion-matrix"></div>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <strong>VoiceGuard AI</strong>
+    <p>
+        Developed by Rishita Sharma |
+        VIT Bhopal University
+    </p>
+    <p>
+        Yubi Engineering Campus Challenge — Problem 4
+    </p>
+</footer>
+
+</body>
+</html>

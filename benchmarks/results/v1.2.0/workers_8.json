@@ -1,0 +1,29 @@
+{
+  "mode": "persistent",
+  "requested_calls": 10000,
+  "processed_calls": 10000,
+  "workers": 8,
+  "seed": 42,
+  "elapsed_seconds": 10.2189,
+  "calls_per_second": 978.58,
+  "p50_latency_ms": 1.7511,
+  "p95_latency_ms": 21.1945,
+  "p99_latency_ms": 57.129,
+  "peak_rss_mib": 28.36,
+  "processing_errors": 0,
+  "error_types": {},
+  "expected_decision_mismatches": 0,
+  "stored_records": 10000,
+  "tampered_records": 0,
+  "decisions": {
+    "BLOCK": 5064,
+    "PASS": 2037,
+    "FLAG": 2022,
+    "REVIEW": 877
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "logical_cpus": 16
+  }
+}

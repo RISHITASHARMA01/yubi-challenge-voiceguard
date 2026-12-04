@@ -50,7 +50,7 @@ class FoundationTests(unittest.TestCase):
         config = PolicyConfig.load(
             "policies/safety_policies.json"
         )
-        self.assertEqual(config.version, "1.1.0")
+        self.assertEqual(config.version, "1.2.0")
         self.assertEqual(
             config.get("P003").severity,
             Severity.CRITICAL,

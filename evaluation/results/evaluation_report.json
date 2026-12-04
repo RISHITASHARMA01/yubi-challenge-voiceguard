@@ -1,0 +1,70 @@
+{
+  "policy_version": "1.1.0",
+  "dataset_type": "synthetic_challenge_dataset",
+  "total_cases": 75,
+  "exact_policy_matches": 75,
+  "exact_match_accuracy": 1.0,
+  "conversation_detection": {
+    "true_positives": 39,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 36,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "accuracy": 1.0
+  },
+  "policy_metrics": {
+    "P001": {
+      "true_positives": 11,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 64,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    },
+    "P002": {
+      "true_positives": 8,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 67,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    },
+    "P006": {
+      "true_positives": 7,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 68,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    },
+    "P007": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 69,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    },
+    "P008": {
+      "true_positives": 8,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 67,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "mismatched_cases": []
+}

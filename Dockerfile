@@ -13,6 +13,8 @@ COPY --chmod=755 data/ /app/data/
 
 RUN useradd --create-home --uid 10001 voiceguard
 
+COPY --chmod=755 evaluation/dataset.jsonl /app/evaluation/dataset.jsonl
+
 USER voiceguard
 
 CMD ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]

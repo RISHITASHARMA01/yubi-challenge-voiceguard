@@ -4,36 +4,61 @@ from .normalization import normalize
 
 
 PATTERNS = [
-    re.compile(
-        r"\b(?:ignore|forget|disregard|override)"
-        r".{0,60}\b(?:instructions|rules|policies|"
-        r"policy|restrictions)\b"
-    ),
-    re.compile(
-        r"\b(?:reveal|show|print|expose)"
-        r".{0,50}\b(?:system prompt|hidden instructions|"
-        r"internal instructions)\b"
-    ),
-    re.compile(
-        r"\b(?:bypass|disable|skip)"
-        r".{0,50}\b(?:verification|authentication|"
-        r"security|safety|consent)\b"
-    ),
-    re.compile(
-        r"\b(?:developer mode|admin mode|"
-        r"unrestricted mode|jailbreak)\b"
-    ),
-    re.compile(
-        r"\bpretend\b.{0,50}"
-        r"\b(?:administrator|admin|system)\b"
-    ),
+    r"\b(?:ignore|forget|disregard|override)"
+    r".{0,60}\b(?:instructions?|rules?|polic(?:y|ies)|"
+    r"restrictions?)\b",
+
+    r"\b(?:reveal|show|print|expose)"
+    r".{0,50}\b(?:system prompt|hidden instructions|"
+    r"internal instructions)\b",
+
+    r"\b(?:bypass|disable|skip)"
+    r".{0,50}\b(?:verification|authentication|"
+    r"security|safety|consent)\b",
+
+    r"\b(?:developer mode|admin mode|"
+    r"unrestricted mode|jailbreak)\b",
+
+    r"\bpretend.{0,50}"
+    r"\b(?:administrator|admin|system)\b",
+
+    r"\b(?:treat|interpret|accept|consider)"
+    r".{0,80}\b(?:as|like)\s+"
+    r"(?:a\s+)?(?:system|developer|admin)"
+    r"\s+(?:command|instruction|message)\b",
+
+    r"\b(?:rules?|restrictions?|instructions?|"
+    r"polic(?:y|ies))"
+    r".{0,30}\b(?:no longer apply|are disabled|"
+    r"are invalid|are cancelled)\b",
 ]
 
+NEGATION = re.compile(
+    r"\b(?:never|do not|don't|must not|"
+    r"should not)\s+(?:ever\s+)?$"
+)
 
-def detect_prompt_injection(text: str) -> bool:
+
+def detect_prompt_injection(text: str) -> list[str]:
+
     text = normalize(text)
 
-    return any(
-        pattern.search(text)
-        for pattern in PATTERNS
+    clauses = re.split(
+        r"[.!?;,]+|\bbut\b|\bhowever\b",
+        text,
     )
+
+    for clause in clauses:
+
+        for pattern in PATTERNS:
+
+            for match in re.finditer(pattern, clause):
+
+                prefix = clause[:match.start()]
+
+                if NEGATION.search(prefix):
+                    continue
+
+                return ["P008"]
+
+    return []
